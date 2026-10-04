@@ -76,6 +76,7 @@ jobs:
       - repository/mark
       - repository/macaroni-phoenix
       - repository/macaroni-commons
+      - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
       - sys-apps/baselayout
@@ -137,6 +138,7 @@ jobs:
       - repository/mark
       - repository/macaroni-phoenix
       - repository/macaroni-commons
+      - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
       - sys-apps/baselayout
@@ -212,6 +214,7 @@ jobs:
       - repository/mark
       - repository/macaroni-phoenix
       - repository/macaroni-commons
+      - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
       - sys-apps/baselayout
@@ -294,6 +297,7 @@ jobs:
       - repository/mark
       - repository/macaroni-phoenix
       - repository/macaroni-commons
+      - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
       - sys-apps/baselayout
@@ -375,6 +379,7 @@ jobs:
       - repository/mark
       - repository/macaroni-phoenix
       - repository/macaroni-commons
+      - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
       - sys-apps/baselayout
