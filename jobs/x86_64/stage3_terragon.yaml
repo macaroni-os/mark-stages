@@ -82,14 +82,13 @@ jobs:
       - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
-      - sys-apps/baselayout
-      - toolchain/base
+      - app-admin/entities
+      - app-admin/macaronictl
       - app-admin/perl-cleaner
       - app-eselect/eselect-python
       - dev-util/pkgconf
-      - app-admin/entities
-      # Comment this until new terragon-26.03 will be released.
-      #- app-admin/macaronictl
+      - sys-apps/baselayout
+      - toolchain/base
       - whip
       - sys-apps/whip-catalog
       - virtual/sh
@@ -104,6 +103,7 @@ jobs:
       # on upgrade on linux-headers package it's
       # better install it from anise.
       - net-misc/rsync
+      - cpio
 
   # Define the list of the targets
   # scripts to run over the chroot.
@@ -250,6 +250,7 @@ jobs:
     arch: x86-64bit
     subarch: generic_64
     openssl3: true
+    libxml2_upgrade: true
     flavor: core
     sync_base_url: https://github.com/macaroni-os/{repo}
     purge_anise_db: false
@@ -267,15 +268,15 @@ jobs:
       - repository/macaroni-repo-index
     anise_packages:
       - app-admin/anise
-      - sys-apps/baselayout
-      - toolchain/base
+      - app-admin/entities
+      - app-admin/macaronictl
       - app-admin/perl-cleaner
       - app-eselect/eselect-python
       - dev-util/pkgconf
-      - system/entities
+      - sys-apps/baselayout
+      - toolchain/base
       - whip
       - sys-apps/whip-catalog
-      - app-admin/macaronictl
       - virtual/sh
       - virtual/base
       - sys-devel-12.3.0/gcc
@@ -283,6 +284,12 @@ jobs:
       # Not installed by toolchain/base
       - sys-apps/openrc
       - sys-fs/eudev
+      # debian-headers/vanilla-headers packages use
+      # rsync for install files. To avoid issue
+      # on upgrade on linux-headers package it's
+      # better install it from anise.
+      - net-misc/rsync
+      - cpio
 
   # Define the list of the targets
   # scripts to run over the chroot.
