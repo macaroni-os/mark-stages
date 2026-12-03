@@ -134,6 +134,7 @@ jobs:
       - terragon
       - mark-unstable
     upgrade_glib: true
+    upgrade_binutils: true
 
   source:
     type: anise

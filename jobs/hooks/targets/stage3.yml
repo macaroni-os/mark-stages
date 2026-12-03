@@ -59,6 +59,14 @@ hooks:
 
     - |-
       source /etc/profile
+      {{- if .Values.upgrade_binutils | default false }}
+      emerge -vB binutils binutils-libs -j --nodeps &&
+      emerge --unmerge binutils binutils-libs
+      emerge binutils-libs binutils $eopts -j
+      {{- end }}
+
+    - |-
+      source /etc/profile
       {{- if .Values.upgrade_glib | default false }}
       # Fixing introspection stuff before compile the rest..
       USE="-introspection" emerge glib -t -pv || exit 1
