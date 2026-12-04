@@ -57,6 +57,10 @@ hooks:
       emerge glibc eudev libxcrypt -t -pv &&
       emerge glibc eudev libxcrypt $eopts -j
 
+    # Old binutils-libs versions was only virtual packages.
+    # The files was supplied by binutils package.
+    # From v.2.46 we have again binutils splitted to better support
+    # binary based distro.
     - |-
       source /etc/profile
       {{- if .Values.upgrade_binutils | default false }}
