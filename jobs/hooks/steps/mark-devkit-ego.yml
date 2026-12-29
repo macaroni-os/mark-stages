@@ -39,8 +39,8 @@ hooks:
       eval "mkdir -p ${MARKDEVKIT_ROOTFS}/var/git/ || true" &&
       cp -rf ${MARKDEVKIT_WORKSPACE}/meta-repo/ ${MARKDEVKIT_ROOTFS}/var/git/
 
-    # Copy ego.conf inside chroot
+    # Copy mark-ego.yml inside chroot
     - >-
       eval 'mkdir -p ${MARKDEVKIT_ROOTFS}/etc || true' &&
-      cp -vf ${MARKDEVKIT_WORKSPACE}/etc/ego.conf ${MARKDEVKIT_ROOTFS}/etc/
+      cp -vf ${MARKDEVKIT_WORKSPACE}/etc/mark-ego.yml ${MARKDEVKIT_ROOTFS}/etc/
 
