@@ -6,7 +6,6 @@ hooks:
   entrypoint:
     - /bin/bash
     - -c
-  # TODO: Integrate the use of the local ego fork.
   commands:
     # TODO: fix this on baselayout to support split-libs
     - >-
@@ -46,4 +45,4 @@ hooks:
       fi
       eselect gcc set 1
       source /etc/profile
-      ego sync --in-place
+      mark-devkit ego sync --no-kits --no-meta

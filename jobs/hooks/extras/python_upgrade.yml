@@ -7,6 +7,10 @@ hooks:
     - /bin/bash
     - -c
   commands:
+    # Set python profile
+    - >-
+      ego profile python {{ .Values.python_version2upgrade }}
+
     - >-
       export PYTHON_TARGETS="python{{ .Values.python_version2upgrade | replace "."  "_" }}" &&
       export PYTHON_SINGLE_TARGET="python{{ .Values.python_version2upgrade | replace "." "_" }}" &&
