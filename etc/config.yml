@@ -1,5 +1,7 @@
 general:
   debug: false
+  client_multifetch: 8
+
 logging:
   level: info
 

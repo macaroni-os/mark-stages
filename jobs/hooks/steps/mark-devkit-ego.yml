@@ -1,0 +1,45 @@
+hooks:
+- type: "outer-pre-chroot"
+  name: "prepare-meta-repo"
+  description: |
+    Fetch meta-repo
+  entrypoint:
+    - /bin/bash
+    - -c
+  commands:
+    # Setup ego.conf
+    - |-
+      install -d ${MARKDEVKIT_WORKSPACE}/etc
+      cat > ${MARKDEVKIT_WORKSPACE}/etc/mark-ego.yml << EOF
+      release: {{ .Values.branch }}
+      sync_jobs: =2
+      {{- if .Values.meta_repo_url }}
+      meta_repo_url = {{ .Values.meta_repo_url }}
+      {{- end }}
+      {{- if .Values.python_profile }}
+      python_profile = {{ .Values.python_profile | default "mark" }}
+      {{- end }}
+      EOF
+      echo "Using mark-ego.yml:"
+      cat ${MARKDEVKIT_WORKSPACE}/etc/mark-ego.yml
+
+    # Prepare meta-repo on workspace using mark-devkit ego
+    - |-
+      export EGO_CONFIG=${MARKDEVKIT_WORKSPACE}/etc/mark-ego.yml
+      mark-devkit ego sync --dest=${MARKDEVKIT_WORKSPACE}/meta-repo
+
+    # Purge /var/git/meta-repo directory inside chroot
+    # inside the tarball if present.
+    - >-
+      eval "rm -rf ${MARKDEVKIT_ROOTFS}/var/git || true"
+
+    # Prepare /var/git/meta-repo directory inside chroot
+    - >-
+      eval "mkdir -p ${MARKDEVKIT_ROOTFS}/var/git/ || true" &&
+      cp -rf ${MARKDEVKIT_WORKSPACE}/meta-repo/ ${MARKDEVKIT_ROOTFS}/var/git/
+
+    # Copy ego.conf inside chroot
+    - >-
+      eval 'mkdir -p ${MARKDEVKIT_ROOTFS}/etc || true' &&
+      cp -vf ${MARKDEVKIT_WORKSPACE}/etc/ego.conf ${MARKDEVKIT_ROOTFS}/etc/
+

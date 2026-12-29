@@ -8,12 +8,6 @@ hooks:
     - -c
   commands:
     - >-
-      sed -i -e 's|python3_9|python{{ .Values.python_version2upgrade }}|g'
-      /var/git/meta-repo/kits/core-kit/profiles/funtoo/kits/python-kit/mark/make.defaults
-    # Unmask py3.10
-    - >-
-      echo '=dev-lang/python-{{ .Values.python_version2upgrade }}*' >> /etc/portage/package.unmask
-    - >-
       export PYTHON_TARGETS="python{{ .Values.python_version2upgrade | replace "."  "_" }}" &&
       export PYTHON_SINGLE_TARGET="python{{ .Values.python_version2upgrade | replace "." "_" }}" &&
       eval 'emerge -t -pv python python-exec || true' &&

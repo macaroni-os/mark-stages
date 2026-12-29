@@ -58,14 +58,14 @@ jobs:
   <<: *common
   options:
     branch: "mark-xl"
-    python_kit_profile: "mark"
+    python_profile: "mark"
     release: "mark"
     arch: x86-64bit
     subarch: generic_64
     flavor: core
     openssl3: true
     libxml2_upgrade: true
-    sync_base_url: https://github.com/macaroni-os/{repo}
+    meta_repo_url: https://github.com/macaroni-os/meta-repo
     purge_anise_db: false
     extras:
       - terragon
@@ -87,6 +87,7 @@ jobs:
       - app-admin/perl-cleaner
       - app-eselect/eselect-python
       - dev-util/pkgconf
+      - dev-util/mark-devkit
       - sys-apps/baselayout
       - toolchain/base
       - whip
@@ -108,7 +109,7 @@ jobs:
   # Define the list of the targets
   # scripts to run over the chroot.
   hooks_files:
-    - steps/ego.yml
+    - steps/mark-devkit-ego.yml
     - steps/prepare-chroot.yml
     - targets/prelude.yml
     - anise/ego-setup.yml
@@ -122,12 +123,12 @@ jobs:
   <<: *common
   options:
     branch: "mark-unstable"
-    python_kit_profile: "mark"
+    python_profile: "mark"
     release: "mark"
     arch: x86-64bit
     subarch: generic_64
     flavor: core
-    sync_base_url: https://github.com/macaroni-os/{repo}
+    meta_repo_url: https://github.com/macaroni-os/meta-repo
     purge_anise_db: false
     openssl3: true
     extras:
@@ -154,6 +155,7 @@ jobs:
       - app-admin/perl-cleaner
       - app-eselect/eselect-python
       - dev-util/pkgconf
+      - dev-util/mark-devkit
       - whip
       - sys-apps/whip-catalog
       - virtual/sh
@@ -172,7 +174,7 @@ jobs:
   # Define the list of the targets
   # scripts to run over the chroot.
   hooks_files:
-    - steps/ego.yml
+    - steps/mark-devkit-ego.yml
     - steps/prepare-chroot.yml
     - targets/prelude.yml
     - anise/ego-setup.yml
@@ -187,12 +189,12 @@ jobs:
   <<: *common
   options:
     branch: "mark-iii"
-    python_kit_profile: "mark"
+    python_profile: "mark"
     release: "mark"
     arch: x86-64bit
     subarch: generic_64
     flavor: core
-    sync_base_url: https://github.com/macaroni-os/{repo}
+    meta_repo_url: https://github.com/macaroni-os/meta-repo
     purge_anise_db: false
     extras:
       - terragon
@@ -235,7 +237,7 @@ jobs:
   # Define the list of the targets
   # scripts to run over the chroot.
   hooks_files:
-    - steps/ego.yml
+    - steps/mark-devkit-ego.yml
     - steps/prepare-chroot.yml
     - targets/prelude.yml
     - anise/ego-setup.yml
@@ -313,14 +315,14 @@ jobs:
   <<: *common
   options:
     branch: "mark-unstable"
-    python_kit_profile: "mark"
+    python_profile: "3.11"
     release: "mark"
     arch: x86-64bit
     subarch: generic_64
     flavor: core
     openssl3: true
     libxml2_upgrade: true
-    sync_base_url: https://github.com/macaroni-os/{repo}
+    meta_repo_url: https://github.com/macaroni-os/meta-repo
     purge_anise_db: false
     python_version2upgrade: "3.11"
     # Always force rebuild of glib for the introspection issues
@@ -369,7 +371,7 @@ jobs:
   # Define the list of the targets
   # scripts to run over the chroot.
   hooks_files:
-    - steps/ego.yml
+    - steps/mark-devkit-ego.yml
     - steps/prepare-chroot.yml
     - targets/prelude.yml
     - anise/ego-setup.yml
