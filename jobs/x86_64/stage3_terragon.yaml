@@ -315,7 +315,9 @@ jobs:
   <<: *common
   options:
     branch: "mark-unstable"
-    python_profile: "3.11"
+    # On upgrade python we need to keep the
+    # origin profile here.
+    python_profile: "mark"
     release: "mark"
     arch: x86-64bit
     subarch: generic_64
@@ -358,6 +360,10 @@ jobs:
       - virtual/sh
       - virtual/base
       - sys-devel-12.3.0/gcc
+
+      # Break deps cycle (TODO fix this in MARK)
+      - dev-python/tomli
+      - dev-python/gpep517
 
       # Not installed by toolchain/base
       - sys-apps/openrc
